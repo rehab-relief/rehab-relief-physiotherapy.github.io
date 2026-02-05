@@ -1,0 +1,223 @@
+import { useState, useMemo } from "react";
+import treatments from "../assets/treatments";
+import TreatImg from "../assets/treatment.png";
+import ServiceImg from "../assets/services.jpeg";
+// import ClinicIn from "../assets/ClinicIn.jpeg";
+import bannerClinic from "../assets/bannerClinic.png";
+import IMG_3515_C from "../assets/IMG_3515.png";
+
+const Services = () => {
+  const [search, setSearch] = useState("");
+
+  const filteredTreatments = useMemo(() => {
+    return treatments.filter((item) =>
+      item.title.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [search]);
+
+  return (
+    <section className="bg-gray-900 text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-20">
+
+        {/*  HEADER  */}
+        <div className="relative rounded-3xl overflow-hidden min-h-[50vh] sm:min-h-[60vh] lg:min-h-[70vh]">
+
+  {/* Responsive Image */}
+  <picture className="absolute inset-0">
+   
+    <source
+      media="(max-width: 820px)"
+      srcSet={IMG_3515_C}
+    />
+    
+    <source
+      media="(max-width: 1024px)"
+      srcSet={bannerClinic}
+    />
+    
+    <img
+      src={bannerClinic}
+      alt="Rehab & Relief Physiotherapy Center"
+      className="w-full h-full object-cover"
+    />
+  </picture>
+
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-linear-to-b from-gray-950/90 via-gray-950/60 to-gray-950/90" />
+
+  {/* Content */}
+  <div className="relative z-10 flex items-center justify-center h-full mt-12 px-4 sm:px-6">
+    <div className="text-center max-w-3xl">
+      <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+        Our Physiotherapy Expertise
+      </h2>
+
+      <p className="text-gray-300 text-sm sm:text-base">
+        “We don’t treat reports — we treat patients.”
+      </p>
+
+      <div className="w-24 h-1 bg-blue-500 mx-auto mt-6 rounded-full" />
+    </div>
+  </div>
+</div>
+
+        
+        
+
+       {/*  TREATMENTS & SERVICES  */}
+<section className="py-20 px-4 sm:px-6 bg-linear-to-b from-gray-900 to-gray-950">
+  <div className="max-w-7xl mx-auto">
+
+    {/* Section Heading */}
+    <div className="text-center mb-16 max-w-3xl mx-auto">
+      <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+        Comprehensive Physiotherapy Care
+      </h2>
+      <p className="text-gray-400 text-sm sm:text-base">
+        From pain management to advanced rehabilitation — we provide complete
+        physiotherapy solutions under one roof.
+      </p>
+    </div>
+
+    {/* Two Centered Cards */}
+    <div className="grid lg:grid-cols-2 gap-10 items-stretch">
+
+      {/*  WHAT WE TREAT  */}
+      <div className="bg-gray-800/60 backdrop-blur-md rounded-3xl
+                      p-8 flex flex-col justify-between
+                      shadow-xl border border-white/10">
+
+        <div>
+          <h3 className="text-2xl font-semibold text-blue-400 mb-6 text-center">
+            What We Treat
+          </h3>
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3
+                         text-gray-300 text-sm sm:text-base">
+            <li>✔ Back, Neck & Shoulder Pain</li>
+            <li>✔ Knee, Hip & Ankle Pain</li>
+            <li>✔ Slip Disc & Sciatica</li>
+            <li>✔ Arthritis (OA / RA)</li>
+            <li>✔ Frozen Shoulder</li>
+            <li>✔ Muscle Weakness & Strains</li>
+            <li>✔ Sports Injuries</li>
+            <li>✔ Ligament Injuries (ACL, MCL)</li>
+            <li>✔ Post Surgery / Fracture Rehab</li>
+            <li>✔ Nerve Pain & Facial Palsy</li>
+            <li>✔ Plantar Fasciitis</li>
+            <li>✔ Paralysis Rehabilitation</li>
+          </ul>
+        </div>
+
+       {/* Image */}
+{/* <div className="mt-8 relative rounded-2xl overflow-hidden bg-linear-to-br
+                from-blue-900/30 via-gray-900 to-gray-950
+                p-4 shadow-inner">
+
+  <img
+    src={TreatImg}
+    alt="Physiotherapy Treatment"
+    className="w-full h-64 object-cover rounded-xl
+               transition-transform duration-700
+               hover:scale-105"
+    loading="lazy"
+  />
+</div> */}
+
+      </div>
+
+      {/* OUR SERVICES  */}
+      <div className="bg-gray-800/60 backdrop-blur-md rounded-3xl
+                      p-8 flex flex-col justify-between
+                      shadow-xl border border-white/10">
+
+        <div>
+          <h3 className="text-2xl font-semibold text-blue-400 mb-6 text-center">
+            Our Services & Techniques
+          </h3>
+
+          <ul className="space-y-3 text-gray-300 text-sm sm:text-base">
+            <li>✔ Advanced & Computerised Equipment</li>
+            <li>✔ Dry Needling Therapy</li>
+            <li>✔ Cupping Therapy & Taping</li>
+            <li>✔ IASTM Techniques</li>
+            <li>✔ Sports Rehabilitation</li>
+            <li>✔ Posture & Mobility Correction</li>
+            <li>✔ Strengthening & Fitness Exercises</li>
+          </ul>
+        </div>
+
+        {/* Image */}
+        {/* <div className="mt-8 relative rounded-2xl overflow-hidden bg-linear-to-br
+                from-blue-900/30 via-gray-900 to-gray-950
+                p-4 shadow-inner">
+
+           <img
+            src={ServiceImg} 
+            alt="Physiotherapy Treatment"
+            className="w-full h-64 object-cover rounded-xl
+                       transition-transform duration-700
+                       hover:scale-105"
+            loading="lazy"
+          />
+        </div> */}
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+        {/*  SEARCH  */}
+        <div className="max-w-md mx-auto">
+          <input
+            type="text"
+            placeholder="Search a treatment or service..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="w-full px-4 py-3 rounded-md bg-gray-800 border border-gray-700
+                       text-sm sm:text-base focus:outline-none
+                       focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+
+        {/*  SERVICES GRID  */}
+        {filteredTreatments.length === 0 ? (
+          <p className="text-center text-gray-400">
+            No services found.
+          </p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredTreatments.map((service) => (
+              <div
+                key={service.id}
+                className="bg-gray-800 rounded-xl overflow-hidden shadow-lg
+                           transition-transform duration-300 hover:-translate-y-2"
+              >
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-44 object-cover"
+                  loading="lazy"
+                />
+
+                <div className="p-5">
+                  <h4 className="text-lg font-semibold mb-2">
+                    {service.title}
+                  </h4>
+                  <p className="text-gray-400 text-sm">
+                    {service.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+      </div>
+    </section>
+  );
+};
+
+export default Services;
