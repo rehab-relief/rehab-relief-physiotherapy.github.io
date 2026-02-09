@@ -7,8 +7,12 @@ import Camp1 from "../assets/camp1.jpeg";
 import Camp2 from "../assets/camp2.jpeg";
 import YouTubePreview from "../components/YouTubePreview";
 import testimonials from "../assets/Testimonials";
+import { FaQuoteLeft, FaStar, FaXmark  } from "react-icons/fa6";
+import { useState } from "react";
 
 const About = () => {
+  const [selected, setSelected] = useState(null);
+
   return (
     <main className="bg-gray-950 text-white overflow-hidden">
 
@@ -19,12 +23,12 @@ const About = () => {
       >
         <div className="absolute inset-0 bg-linear-to-b from-black/80 via-black/75 to-gray-950"></div>
 
-        <div className="relative max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+        <div className="relative max-w-4xl mx-auto px-6 text-center">
+          <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">
             Helping You Move Better,
-            <span className="text-blue-400"> Live Stronger</span>
+            <span className="text-blue-400">Live Stronger</span>
           </h1>
-          <p className="text-gray-300 text-lg max-w-3xl mx-auto">
+          <p className="text-gray-300 text-lg animate-fadeIn max-w-3xl mx-auto">
             Trusted physiotherapy care focused on recovery, mobility,
             and long-term wellness — delivered with compassion.
           </p>
@@ -208,46 +212,87 @@ Treating sports injuries, MusculoskeletalConditions, neurological conditions, po
 </section>
 
       {/*  TESTIMONIALS  */}
-      <section className="py-20 px-6">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            What Our Patients Say
-          </h2>
+      <section className="bg-gray-950 py-20 px-6">
+      <div className="max-w-7xl mx-auto">
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((item, index) => (
-              <div
-                key={index}
-                className="bg-gray-900 p-6 rounded-2xl shadow-lg
-                           hover:-translate-y-1 transition"
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">
+            Patient Success Stories
+          </h2>
+          <p className="text-gray-400 mt-3">
+            Real recovery experiences from our patients
+          </p>
+        </div>
+
+        {/* Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {testimonials.map((t, index) => (
+            <div
+              key={index}
+              className="bg-gray-900 p-8 rounded-2xl shadow-lg
+                         hover:shadow-blue-500/20 transition duration-300
+                         flex flex-col"
+            >
+              <FaQuoteLeft className="text-blue-400 text-3xl mb-4" />
+
+              {/* Short preview */}
+              <p className="text-gray-300 text-sm leading-relaxed line-clamp-4 mb-5">
+                {t.review}
+              </p>
+
+              <button
+                onClick={() => setSelected(t)}
+                className="text-blue-400 text-sm mb-6 hover:underline"
               >
-                <div className="flex mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={18}
-                      className={
-                        i < item.rating
-                          ? "text-yellow-400"
-                          : "text-gray-600"
-                      }
-                    />
+                Read More
+              </button>
+
+              <div className="mt-auto">
+                <h4 className="text-white font-semibold">{t.name}</h4>
+                <p className="text-blue-400 text-sm mb-2">{t.issue}</p>
+
+                <div className="flex text-yellow-400">
+                  {Array.from({ length: t.rating }).map((_, i) => (
+                    <FaStar key={i} />
                   ))}
                 </div>
-
-                <p className="text-gray-300 text-sm mb-4">
-                  “{item.review}”
-                </p>
-
-                <div className="border-t border-white/10 pt-4">
-                  <p className="font-semibold">{item.name}</p>
-                  <p className="text-xs text-gray-400">{item.issue}</p>
-                </div>
               </div>
-            ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Modal */}
+      {selected && (
+        <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-4">
+          <div className="bg-gray-900 max-w-lg w-full p-8 rounded-2xl relative shadow-xl">
+
+            <button
+              onClick={() => setSelected(null)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white"
+            >
+              <FaXmark />
+            </button>
+
+            <FaQuoteLeft className="text-blue-400 text-3xl mb-5" />
+
+            <p className="text-gray-300 text-sm leading-relaxed mb-6">
+              {selected.review}
+            </p>
+
+            <h4 className="text-white font-semibold">{selected.name}</h4>
+            <p className="text-blue-400 text-sm mb-2">{selected.issue}</p>
+
+            <div className="flex text-yellow-400">
+              {Array.from({ length: selected.rating }).map((_, i) => (
+                <FaStar key={i} />
+              ))}
+            </div>
           </div>
         </div>
-      </section>
+      )}
+    </section>
 
       {/*  CTA  */}
       <section className="py-20 px-6 text-center">

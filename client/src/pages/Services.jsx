@@ -2,9 +2,10 @@ import { useState, useMemo } from "react";
 import treatments from "../assets/treatments";
 import TreatImg from "../assets/treatment.png";
 import ServiceImg from "../assets/services.jpeg";
+import { FaHeartPulse } from "react-icons/fa6";
 // import ClinicIn from "../assets/ClinicIn.jpeg";
-import bannerClinic from "../assets/bannerClinic.png";
-import IMG_3515_C from "../assets/IMG_3515.png";
+// import bannerClinic from "../assets/bannerClinic.png";
+// import IMG_3515_C from "../assets/IMG_3515.png";
 
 const Services = () => {
   const [search, setSearch] = useState("");
@@ -17,52 +18,51 @@ const Services = () => {
 
   return (
     <section className="bg-gray-900 text-white py-24 sm:py-32 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-20">
+      <div className="max-w-7xl mx-auto space-y-20 overflow-x-hidden">
 
-        {/*  HEADER  */}
-        <div className="relative rounded-3xl overflow-hidden min-h-[50vh] sm:min-h-[60vh] lg:min-h-[70vh]">
+        {/* HEADER */}
+<div className="relative rounded-3xl overflow-hidden
+                py-16 sm:py-20 lg:py-24
+                bg-linear-to-br from-gray-900 via-gray-800 to-gray-900">
 
-  {/* Responsive Image */}
-  <picture className="absolute inset-0">
-   
-    <source
-      media="(max-width: 820px)"
-      srcSet={IMG_3515_C}
-    />
-    
-    <source
-      media="(max-width: 1024px)"
-      srcSet={bannerClinic}
-    />
-    
-    <img
-      src={bannerClinic}
-      alt="Rehab & Relief Physiotherapy Center"
-      className="w-full h-full object-cover"
-    />
-  </picture>
+  {/* soft blue radial glow */}
+  <div className="absolute -top-20 -left-20 w-96 h-96 
+                  bg-blue-500/20 blur-[120px] rounded-full"></div>
 
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-linear-to-b from-gray-950/90 via-gray-950/60 to-gray-950/90" />
+  {/* subtle pattern overlay */}
+  <div className="absolute inset-0 
+                  bg-[radial-gradient(circle_at_1px_1px,#ffffff10_1px,transparent_1px)]
+                  bg-[size:40px_40px] opacity-20"></div>
+
+
+  <div className="absolute inset-0
+                  bg-linear-to-b 
+                  from-black/40 via-transparent to-black/60" />
 
   {/* Content */}
-  <div className="relative z-10 flex items-center justify-center h-full mt-12 px-4 sm:px-6">
-    <div className="text-center max-w-3xl">
-      <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+  <div className="relative z-10 flex items-center justify-center px-4 sm:px-6">
+    <div className="text-center max-w-3xl animate-fadeIn">
+
+      <h2 className="text-3xl sm:text-5xl font-bold mb-6
+                     bg-linear-to-r from-white to-blue-400
+                     bg-clip-text text-transparent">
         Our Physiotherapy Expertise
       </h2>
 
-      <p className="text-gray-300 text-sm sm:text-base">
-        “We don’t treat reports — we treat patients.”
-      </p>
+<p className="flex flex-col sm:flex-row items-center justify-center
+              gap-2 sm:gap-3
+              text-gray-300 text-sm sm:text-lg
+              text-center sm:text-left max-w-2xl mx-auto">
+  <FaHeartPulse className="text-yellow-400 text-lg sm:text-xl shrink-0" />
+  <span>"We don’t treat reports — we treat patients."</span>
+</p>
 
-      <div className="w-24 h-1 bg-blue-500 mx-auto mt-6 rounded-full" />
+      <div className="w-28 h-1.5 bg-linear-to-r
+                      from-blue-400 to-blue-600
+                      mx-auto mt-8 rounded-full shadow-lg shadow-blue-500/30" />
     </div>
   </div>
 </div>
-
-        
-        
 
        {/*  TREATMENTS & SERVICES  */}
 <section className="py-20 px-4 sm:px-6 bg-linear-to-b from-gray-900 to-gray-950">
@@ -109,7 +109,7 @@ const Services = () => {
           </ul>
         </div>
 
-       {/* Image */}
+       
 {/* <div className="mt-8 relative rounded-2xl overflow-hidden bg-linear-to-br
                 from-blue-900/30 via-gray-900 to-gray-950
                 p-4 shadow-inner">
@@ -146,8 +146,7 @@ const Services = () => {
             <li>✔ Strengthening & Fitness Exercises</li>
           </ul>
         </div>
-
-        {/* Image */}
+       
         {/* <div className="mt-8 relative rounded-2xl overflow-hidden bg-linear-to-br
                 from-blue-900/30 via-gray-900 to-gray-950
                 p-4 shadow-inner">

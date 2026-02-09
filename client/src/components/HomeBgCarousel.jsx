@@ -7,7 +7,7 @@ import Clinic3 from "../assets/CLinic3.jpeg";
 
 const DemoCarousel=({ children})=>{
     return(
-       <div className='relative w-full h-screen overflow-hidden'>
+       <div className='relative w-full h-screen overflow-hidden overflow-x-hidden'>
 
             <Carousel  
             showArrows={false}
@@ -22,15 +22,15 @@ const DemoCarousel=({ children})=>{
             >
         
                 <div>
-                    <img src={ClinicBg2} className='h-screen sm:w-full pt-14' />
+                    <img src={ClinicBg2} className='w-full h-screen object-cover pt-14' />
                   
                 </div>
                 <div>
-                 <img src={Clinic2} className='h-screen lg:px-8 pt-14' />
+                 <img src={Clinic2} className='w-full h-screen object-cover pt-14' />
                    
                 </div>
                 <div>
-                   <img src={Clinic3} className='h-screen lg:px-8 pt-14' />
+                   <img src={Clinic3} className='w-full h-screen object-cover pt-14' />
                    
                 </div>
 

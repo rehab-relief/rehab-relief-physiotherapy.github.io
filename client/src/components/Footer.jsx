@@ -4,6 +4,7 @@ import {
   FaInstagram,
   FaFacebookF,
   FaLinkedinIn,
+  FaYoutube,
 } from "react-icons/fa6";
 
 const socials = [
@@ -11,12 +12,13 @@ const socials = [
   { name: "Instagram", icon: FaInstagram, url: "https://www.instagram.com/rehabandreliefphysio" },
   { name: "Facebook", icon: FaFacebookF, url: "https://facebook.com" },
   { name: "LinkedIn", icon: FaLinkedinIn, url: "https://www.linkedin.com/in/kanak-singh-rehabandrelief/" },
+  { name: "YouTube", icon: FaYoutube, url: "https://www.youtube.com/@DrKanakSinghrehab" },
 ];
 
 const Footer = () => {
   return (
     <footer className="bg-gray-950 border-t border-white/10 text-gray-400">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
 
         {/* Logo & Description */}
         <div>
@@ -91,7 +93,7 @@ const Footer = () => {
         {/* Contact */}
         <div>
           <h3 className="text-white font-semibold mb-4">Contact</h3>
-          <ul className="space-y-3 text-sm">
+          <ul className="space-y-3 text-sm wrap-break-words">
             <li>
               <a
               href="https://maps.google.com/?q=Rehab%26Relief%20Clinic%20India"
@@ -120,12 +122,15 @@ const Footer = () => {
                 className="flex items-center gap-2 hover:text-blue-400 transition"
               >
                 <span>📫</span>
-              <span>rehabandreliefphysiotherapy@gmail.com</span>
+              <span className="break-all">
+  rehabandreliefphysiotherapy@gmail.com
+</span>
+
               </a>
               </li>
             <li className="flex items-center gap-2">
               <span>🕒</span> 
-              <span> Mon – Sat: 9:00 AM – 7:00 PM</span>
+              <span> Mon – Sat: 9:00 AM – 9:00 PM</span>
             </li>
           </ul>
         </div>

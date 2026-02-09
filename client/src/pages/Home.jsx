@@ -13,15 +13,14 @@ const Home = () => {
       <div className="absolute bottom-0 left-0 w-full h-40 bg-linear-to-b from-transparent to-gray-950"></div>
 
       <div className="relative max-w-4xl mx-auto px-6 text-white">
-        <h1 className="text-4xl md:text-6xl font-bold mb-6">
-          Healing Through <span className="text-blue-400">Movement</span>
-        </h1>
+  <h1 className="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">
+    Healing Through <span className="text-blue-400">Movement</span>
+  </h1>
 
-        <p className="text-gray-300 text-lg mb-5">
-          Rehab&Relief provides professional physiotherapy services to help you
-          recover faster and live pain-free.
-        </p>
-
+  <p className="text-gray-300 text-lg mb-5 animate-fadeIn">
+    Rehab&Relief provides professional physiotherapy services to help you
+    recover faster and live pain-free.
+  </p>
         <a
           href={`tel:${import.meta.env.VITE_CLINIC_WHATSAPP}`}
           className="inline-block bg-blue-500 px-3 py-1.5 rounded-full text-base hover:bg-blue-600 transition"
