@@ -1,4 +1,4 @@
-import { FaUserMd, FaCertificate, FaAward, FaCheckCircle } from "react-icons/fa";
+import { FaUserMd, FaCertificate, FaAward, FaCheckCircle, FaHome } from "react-icons/fa";
 import Doc from "../assets/Doc.jpeg";
 
 const DoctorIntro = () => {
@@ -53,7 +53,7 @@ const DoctorIntro = () => {
       </p>
 
       {/* Credentials */}
-      <div className="flex flex-wrap lg:flex-nowrap justify-center lg:justify-start gap-3 mb-8">
+      <div className="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
 
         <div className="flex items-center gap-2 bg-gray-800 h-10 px-4 rounded-full
                         text-sm whitespace-nowrap">
@@ -71,6 +71,12 @@ const DoctorIntro = () => {
                         text-sm whitespace-nowrap">
           <FaAward className="text-blue-400 shrink-0" />
           Sports Rehab Specialist
+        </div>
+
+        <div className="flex items-center gap-2 bg-gray-800 h-10 px-4 rounded-full
+                        text-sm whitespace-nowrap">
+          <FaHome className="text-blue-400 shrink-0" />
+          Home Visits Available
         </div>
 
       </div>
@@ -91,7 +97,7 @@ const DoctorIntro = () => {
             "Manual Therapy Techniques",
           ].map((item, index) => (
             <li key={index} className="flex items-center gap-2">
-              <FaCheckCircle className="text-blue-500" />
+              <FaCheckCircle className="text-blue-500 shrink-0" />
               {item}
             </li>
           ))}

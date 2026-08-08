@@ -5,13 +5,17 @@ import {
   FaFacebookF,
   FaLinkedinIn,
   FaYoutube,
+  FaPhone,
+  FaMapLocationDot,
+  FaClock,
 } from "react-icons/fa6";
 
+import { MdEmail } from "react-icons/md";
 const socials = [
-  { name: "X", icon: FaXTwitter, url: "https://x.com" },
-  { name: "Instagram", icon: FaInstagram, url: "https://www.instagram.com/rehabandreliefphysio" },
-  { name: "Facebook", icon: FaFacebookF, url: "https://facebook.com" },
+  // { name: "X", icon: FaXTwitter, url: "https://x.com" },
   { name: "LinkedIn", icon: FaLinkedinIn, url: "https://www.linkedin.com/in/kanak-singh-rehabandrelief/" },
+  { name: "Instagram", icon: FaInstagram, url: "https://www.instagram.com/rehabandreliefphysio" },
+  { name: "Facebook", icon: FaFacebookF, url: "https://www.facebook.com/share/18R8oBWYWu/?mibextid=wwXIfr" },
   { name: "YouTube", icon: FaYoutube, url: "https://www.youtube.com/@DrKanakSinghrehab" },
 ];
 
@@ -31,7 +35,7 @@ const Footer = () => {
           </p>
 
           {/* Social Icons */}
-          <div className="flex space-x-4">
+          <div className="flex flex-wrap justify-start gap-3 sm:gap-4">
             {socials.map((social) => (
               <div key={social.name} className="relative group">
                 <button
@@ -44,19 +48,19 @@ const Footer = () => {
                       "noopener,noreferrer"
                     )
                   }
-                  className="w-10 h-10 flex items-center justify-center rounded-full
+                  className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full
                   bg-gray-800 text-gray-300
-                  transition-all duration-300
-                  hover:scale-110 hover:bg-blue-500 hover:text-white
+                  transition-transform duration-300
+                  hover:scale-105 hover:bg-blue-500 hover:text-white
                   shadow-lg"
                 >
                   {React.createElement(social.icon, {
-                    className: "text-lg",
+                    className: "text-base sm:text-lg",
                   })}
                 </button>
 
                 <span
-                  className="absolute -top-9 left-1/2 -translate-x-1/2
+                  className="absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap
                   bg-gray-800 text-xs text-white px-2 py-1 rounded
                   opacity-0 scale-90 transition-all duration-300
                   group-hover:opacity-100 group-hover:scale-100"
@@ -101,7 +105,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               className="flex items-center gap-2 hover:text-blue-400 transition"
               >
-                <span>📍</span>
+                <span><FaMapLocationDot className="text-blue-500" /></span>
                 <span>Rehab & Relief Clinic, India</span>
               </a>
             </li>
@@ -111,7 +115,7 @@ const Footer = () => {
                 href="tel:+919068626641"
                 className="flex items-center gap-2 hover:text-blue-400 transition"
               >
-                <span>📞</span>
+                <span><FaPhone className="text-red-500" /></span>
                 <span>+91-9068626641</span>
               </a>
             </li>
@@ -121,7 +125,7 @@ const Footer = () => {
                 href="mailto:rehabandreliefphysiotherapy@gmail.com"
                 className="flex items-center gap-2 hover:text-blue-400 transition"
               >
-                <span>📫</span>
+                <span><MdEmail className="text-blue-500" /></span>
               <span className="break-all">
   rehabandreliefphysiotherapy@gmail.com
 </span>
@@ -129,7 +133,7 @@ const Footer = () => {
               </a>
               </li>
             <li className="flex items-center gap-2">
-              <span>🕒</span> 
+              <span><FaClock  /></span> 
               <span> Mon – Sat: 9:00 AM – 9:00 PM</span>
             </li>
           </ul>

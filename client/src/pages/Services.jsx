@@ -3,6 +3,7 @@ import treatments from "../assets/treatments";
 import TreatImg from "../assets/treatment.png";
 import ServiceImg from "../assets/services.jpeg";
 import { FaHeartPulse } from "react-icons/fa6";
+import { FaCheckCircle } from "react-icons/fa";
 // import ClinicIn from "../assets/ClinicIn.jpeg";
 // import bannerClinic from "../assets/bannerClinic.png";
 // import IMG_3515_C from "../assets/IMG_3515.png";
@@ -94,18 +95,25 @@ const Services = () => {
 
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3
                          text-gray-300 text-sm sm:text-base">
-            <li>✔ Back, Neck & Shoulder Pain</li>
-            <li>✔ Knee, Hip & Ankle Pain</li>
-            <li>✔ Slip Disc & Sciatica</li>
-            <li>✔ Arthritis (OA / RA)</li>
-            <li>✔ Frozen Shoulder</li>
-            <li>✔ Muscle Weakness & Strains</li>
-            <li>✔ Sports Injuries</li>
-            <li>✔ Ligament Injuries (ACL, MCL)</li>
-            <li>✔ Post Surgery / Fracture Rehab</li>
-            <li>✔ Nerve Pain & Facial Palsy</li>
-            <li>✔ Plantar Fasciitis</li>
-            <li>✔ Paralysis Rehabilitation</li>
+            {[
+              "Back, Neck & Shoulder Pain",
+              "Knee, Hip & Ankle Pain",
+              "Slip Disc & Sciatica",
+              "Arthritis (OA / RA)",
+              "Frozen Shoulder",
+              "Muscle Weakness & Strains",
+              "Sports Injuries",
+              "Ligament Injuries (ACL, MCL)",
+              "Post Surgery / Fracture Rehab",
+              "Nerve Pain & Facial Palsy",
+              "Plantar Fasciitis",
+              "Paralysis Rehabilitation"
+            ].map((condition, index) => ((
+              <li key={index} className="flex items-center gap-2 ">
+                 <FaCheckCircle className="text-blue-500 shrink-0" />
+                 {condition}
+              </li>
+            )))}
           </ul>
         </div>
 
@@ -137,13 +145,21 @@ const Services = () => {
           </h3>
 
           <ul className="space-y-3 text-gray-300 text-sm sm:text-base">
-            <li>✔ Advanced & Computerised Equipment</li>
-            <li>✔ Dry Needling Therapy</li>
-            <li>✔ Cupping Therapy & Taping</li>
-            <li>✔ IASTM Techniques</li>
-            <li>✔ Sports Rehabilitation</li>
-            <li>✔ Posture & Mobility Correction</li>
-            <li>✔ Strengthening & Fitness Exercises</li>
+            {[
+              "Advanced & Computerised Equipment",
+              "Dry Needling Therapy",
+              "Cupping Therapy & Taping",
+              "IASTM Techniques",
+              "Sports Rehabilitation",
+              "Posture & Mobility Correction",
+              "Strengthening & Fitness Exercises",
+            ].map((service, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <FaCheckCircle className="text-blue-500 shrink-0" /> 
+                {service}
+              </li>
+            ))
+            }
           </ul>
         </div>
        

@@ -4,6 +4,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import appointmentRoutes from "./routes/appointment.routes.js";
 import feedbackRoutes from "./routes/feedback.routes.js";
+import otpRoutes from "./routes/otp.routes.js"
 
 import errorHandler from "./middlewares/error.middleware.js";
 
@@ -27,6 +28,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/appointments", appointmentRoutes);
 app.use("/api/feedback", feedbackRoutes);
+app.use("/api/otp", otpRoutes)
 
 
 app.use(errorHandler);

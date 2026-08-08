@@ -1,7 +1,12 @@
 import Appointment from "../models/appointment.model.js";
 import Feedback from "../models/feedback.model.js";
+import Otp from "../models/otp.model.js";
 
-import { sendClinicEmail, sendFeedbackEmail, sendFeedbackAutoReply } from "../utils/sendClinicEmail.js";
+import { 
+  sendClinicEmail, 
+  sendFeedbackEmail, 
+  sendFeedbackAutoReply 
+} from "../utils/sendClinicEmail.js";
 
 /**
  * @desc    Create new appointment
@@ -20,11 +25,19 @@ export const createAppointment = async (req, res, next) => {
         time, 
     } = req.body;
 
-
-    if (!name || !phone || !address || !symptoms || !date || !time) {
+    if (!name || !phone || !email || !address || !symptoms || !date || !time) {
       return res.status(400).json({
         success: false,
         message: "Please provide all required fields",
+      });
+    }
+
+    const verified = await Otp.findOne({ email });
+
+    if (!verified) {
+      return res.status(400).json({
+        success: false,
+        message: "Email not verified. Please verify OTP first."
       });
     }
 
@@ -39,7 +52,6 @@ export const createAppointment = async (req, res, next) => {
       appointmentDate: appointmentDateTime,
     });
 
-    // send email to clinic
     await sendClinicEmail({
       name,
       phone,
@@ -55,34 +67,45 @@ export const createAppointment = async (req, res, next) => {
       data: appointment,
     });
   } catch (error) {
-    next(error); // goes to global error handler
+    next(error);
   }
 };
 
 export const submitFeedback = async (req, res) => {
   try {
-    const feedback = await Feedback.create(req.body);
-    
-        res.status(201).json({
-          success: true,
-          message: "Feedback submitted successfully ✅",
-        });
+    const { email } = req.body;
 
-    // Send email to clinic
-    sendFeedbackEmail(feedback).catch(err => 
-      console.error("Clinic email error:", err)      
-    );
+    const verified = await Otp.findOne({
+      email,
+      verified: true,
+    });
 
-    // Auto-reply to user
-    if (feedback.email) {
-      sendFeedbackAutoReply(feedback).catch(err => 
-        console.error("Auto-reply email error:", err)
-      );
+    if (!verified) {
+      return res.status(400).json({
+        success: false,
+        message: "Email not verified. Please verify OTP first.",
+      });
     }
-    
+
+    const feedback = await Feedback.create(req.body);
+
+    res.status(201).json({
+      success: true,
+      message: "Feedback submitted successfully ✅",
+    });
+
+    // send clinic notification email
+    sendFeedbackEmail(feedback).catch(() => {});
+
+    // send auto reply
+    if (feedback.email) {
+      sendFeedbackAutoReply(feedback).catch(() => {});
+    }
+
   } catch (error) {
-    console.error("Feedback Error:", error);
-    res.status(500).json({ success: false, message: "Server error" });
+    res.status(500).json({
+      success: false,
+      message: "Server error",
+    });
   }
 };
-

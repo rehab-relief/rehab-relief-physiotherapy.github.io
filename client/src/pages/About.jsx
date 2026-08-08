@@ -9,6 +9,7 @@ import YouTubePreview from "../components/YouTubePreview";
 import testimonials from "../assets/Testimonials";
 import { FaQuoteLeft, FaStar, FaXmark  } from "react-icons/fa6";
 import { useState } from "react";
+import { FaCheckCircle } from "react-icons/fa";
 
 const About = () => {
   const [selected, setSelected] = useState(null);
@@ -130,22 +131,29 @@ const About = () => {
               <br />
                MPT (Sports) | BPT | CDNT | CDCT | CSTT | CIAFMT
             </p>
-            <p className="text-gray-300 mb-6 leading-relaxed">
+            <p className="text-gray-300 text-justify mb-6 leading-relaxed">
               Helping patients recover from pain, injury, and movement problems through precise assessment and evidence-based physiotherapy.
 
 Treating sports injuries, MusculoskeletalConditions, neurological conditions, post-surgical cases, and age-related mobility problems with personalized care.
 
             </p>
 
-            <h3 className="text-xl font-semibold mb-3">Specializations</h3>
-            <ul className="grid grid-cols-2 gap-3 text-gray-300">
-              <li>✔ Orthopedic Physiotherapy</li>
-              <li>✔ Sports Injury Rehab</li>
-              <li>✔ Post-Surgical Recovery</li>
-              <li>✔ Neurological Physiotherapy</li>
-              <li>✔ Geriatric Physiotherapy</li>
-              <li>✔ Peadiatric Physiotherapy</li>
-              <li>✔ Home Visit Facility</li>
+            <h3 className="text-lg font-semibold mb-4">Specializations</h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm sm:text-base text-gray-300">
+              {[
+                          "Orthopedic Physiotherapy",
+                          "Sports Injury Rehabilitation",
+                          "Post-Surgical Recovery",
+                          "Neurological Rehabilitation",
+                          "Geriatric Physiotherapy",
+                          "Peadiatric Physiotherapy",
+                          "Home Visit Facility"
+                        ].map((item, index) => (
+                          <li key={index} className="flex items-center gap-2">
+                            <FaCheckCircle className="text-blue-500 shrink-0" />
+                            {item}
+                          </li>
+                        ))}
             </ul>
           </div>
         </div>
@@ -172,11 +180,19 @@ Treating sports injuries, MusculoskeletalConditions, neurological conditions, po
           about the importance of physiotherapy.
         </p>
 
-        <ul className="text-gray-300 space-y-3">
-          <li>✔ Multiple free camps across local communities</li>
-          <li>✔ Awareness sessions on posture & mobility</li>
-          <li>✔ Support for elderly & underprivileged patients</li>
-          <li>✔ Covered by local media & health platforms</li>
+        <ul className="text-sm sm:text-base text-gray-300 space-y-3">
+          {[
+            "Multiple free camps across local communities",
+            "Awareness sessions on posture & mobility",
+            "Support for elderly & underprivileged patients",
+            "Covered by local media & health platforms",
+          ].map((item, index) => (
+            <li key={index} className="flex items-center gap-2">
+              <FaCheckCircle className="text-blue-500" />
+              {item}
+            </li>
+          ))
+          }
         </ul>
       </div>
 
